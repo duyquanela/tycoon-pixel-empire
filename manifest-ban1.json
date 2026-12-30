@@ -2,21 +2,21 @@
   "name": "Ông Trùm 32-Bit — Bản 1 (Auto)",
   "short_name": "Ông Trùm Auto",
   "description": "Ông Trùm 2D Pixel Art 32-bit & Quả Địa Cầu vàng tự động xoay",
-  "start_url": "./ban-1-auto.html",
-  "scope": "./",
+  "start_url": "/ban-1-auto",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "./assets/icon-192.png",
+      "src": "/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./assets/icon-512.png",
+      "src": "/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
