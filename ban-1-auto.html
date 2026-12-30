@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ông Trùm Đế Chế — Bản 1 (Auto)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="pure-stage" aria-label="Ông Trùm và Quả Địa Cầu Tự Động Xoay">
+    <canvas id="globeCanvas" class="globe-canvas"></canvas>
+    <img src="assets/boss-32bit.png" alt="Ông Trùm 2D Pixel Art 32-bit" class="boss-figure" draggable="false" />
+  </main>
+
+  <script defer src="js/render/globeRenderer.js"></script>
+  <script defer>
+    window.addEventListener('DOMContentLoaded', function () {
+      const canvas = document.getElementById('globeCanvas');
+      const globe = window.Tycoon.GlobeRenderer.createGlobeRenderer(canvas, {
+        pureMode: true,
+        pixelScale: 2,
+        baseSpeed: 0.34
+      });
+
+      let last = performance.now();
+      function frame(ts) {
+        const dt = Math.min(0.1, Math.max(0, (ts - last) / 1000));
+        last = ts;
+        globe.render(dt);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  </script>
+</body>
+</html>
