@@ -1,0 +1,776 @@
+/* css/style.css — Pure Obsidian Black (#000000) & Warm Gold 2D 32-Bit Pixel Art UI */
+:root {
+  --bg-black: #000000;
+  --bg-card: #0c0c10;
+  --bg-card-hover: #14141b;
+  --gold-dim: #735822;
+  --gold-mid: #c89b3c;
+  --gold-bright: #f5c542;
+  --gold-glow: #ffe484;
+  --emerald: #34d399;
+  --emerald-dark: #15803d;
+  --text-main: #f5f5f4;
+  --text-muted: #8a8a96;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background-color: var(--bg-black);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== VERSION 1: PURE MINIMALIST BOSS & AUTO-ROTATING GLOBE ===== */
+.pure-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pure-stage .globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pure-stage .boss-figure {
+  position: relative;
+  z-index: 2;
+  height: min(68dvh, 740px);
+  max-width: 88vw;
+  object-fit: contain;
+  margin-top: 10dvh;
+  pointer-events: none;
+  image-rendering: auto;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.92));
+  animation: bossBreathe 4.6s ease-in-out infinite;
+}
+
+@keyframes bossBreathe {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.005); }
+}
+
+/* ===== VERSION 2: MOBILE-FIRST SEAMLESS PURE BLACK GAME SHELL ===== */
+.game-shell {
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg-black);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Rate Only — No box, no cash total, no x1, no sound, no settings */
+.rate-header {
+  flex: 0 0 auto;
+  text-align: center;
+  padding: 14px 12px 2px;
+  position: relative;
+  z-index: 5;
+}
+
+.rate-value {
+  font-size: clamp(24px, 6.8vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--emerald);
+  text-shadow: 0 0 14px rgba(52, 211, 153, 0.35), 0 2px 0 #000000;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-badge {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-glow);
+  letter-spacing: 0.3px;
+  min-height: 15px;
+}
+
+/* Center Hero: Rotating Golden Globe + 32-Bit Boss on pure #000000 */
+.hero-stage {
+  flex: 1 1 auto;
+  min-height: 210px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-stage .globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+.hero-stage .boss-figure {
+  position: relative;
+  z-index: 2;
+  height: 82%;
+  max-height: 360px;
+  max-width: 82%;
+  object-fit: contain;
+  object-position: bottom center;
+  margin-bottom: -4px;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.95));
+  animation: bossBreathe 4.6s ease-in-out infinite;
+}
+
+/* Invisible click hotspot strictly over the upper globe arc (for Prestige) */
+.globe-hotspot {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 66%;
+  border-radius: 50%;
+  z-index: 3;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.globe-hotspot.prestige-ready {
+  animation: globeCursorPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes globeCursorPulse {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(245, 197, 66, 0); }
+  50% { box-shadow: inset 0 0 28px 0 rgba(255, 224, 102, 0.14); }
+}
+
+/* Bottom Controls Wrapper */
+.controls-dock {
+  flex: 0 0 auto;
+  padding: 6px 10px 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000000 16%);
+  position: relative;
+  z-index: 4;
+}
+
+/* 2 Rows x 4 Sectors = 8 Sectors (Zero scroll!) */
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px 4px;
+  margin-bottom: 8px;
+}
+
+.sector-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 2px 7px;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.16s ease;
+}
+
+.sector-btn.active {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.sector-btn.active::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+
+.sector-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 6px var(--gold-glow);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.sector-btn.has-affordable .sector-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 1 Balanced Row x 4 Obsidian-Gold 32-Bit Building Image Tiles (NO price text!) */
+.tiles-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.building-tile {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid #26221a;
+  border-radius: 6px;
+  padding: 5px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 102px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s, opacity 0.15s;
+  outline: none;
+  color: var(--text-main);
+}
+
+.building-tile:active {
+  transform: scale(0.95);
+}
+
+.building-tile.locked {
+  opacity: 0.45;
+  border-color: #1c1a16;
+}
+
+.building-tile.dimmed {
+  opacity: 0.72;
+  border-color: #362c18;
+}
+
+.building-tile.affordable {
+  opacity: 1;
+  border-color: var(--gold-bright);
+  background: linear-gradient(180deg, #16130b 0%, #0d0c09 100%);
+  box-shadow: 0 0 12px rgba(245, 197, 66, 0.28), inset 0 0 8px rgba(245, 197, 66, 0.10);
+}
+
+.building-tile.needs-tap {
+  border-color: #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.32);
+}
+
+.tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.tile-lv {
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-star {
+  color: #fde047;
+  font-size: 9px;
+}
+
+.tile-icon {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  margin: 3px 0 2px;
+  pointer-events: none;
+}
+
+.building-tile.locked .tile-icon {
+  filter: grayscale(0.85) brightness(0.65);
+}
+
+.tile-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #e7e5e4;
+  text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.tile-bar-track {
+  width: 90%;
+  height: 4px;
+  background: #1c1914;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid #2e2616;
+}
+
+.tile-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #b8861c, #f5c542, #fff1a8);
+  transition: width 0.05s linear;
+}
+
+.tile-bar-fill.overdrive {
+  width: 100% !important;
+  background: linear-gradient(90deg, #d99b1e, #ffe787, #f5c542, #ffe787);
+  background-size: 200% 100%;
+  animation: goldStream 0.8s linear infinite;
+}
+
+@keyframes goldStream {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+/* 2 Balanced Obsidian-Gold Bottom Buttons */
+.bottom-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nav-btn {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid var(--gold-dim);
+  border-radius: 6px;
+  color: var(--gold-bright);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 11px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.08s;
+}
+
+.nav-btn:hover, .nav-btn.has-notify {
+  border-color: var(--gold-bright);
+  background: #14120b;
+}
+
+.nav-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-dot {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-glow);
+  display: none;
+}
+
+.nav-btn.has-notify .nav-dot {
+  display: block;
+}
+
+/* ===== OBSIDIAN-GOLD MODALS (Quản Lý, Nâng Cấp, Chuyển Cấp Quả Cầu) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.84);
+  z-index: 40;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 82dvh;
+  background: #09090c;
+  border: 1.5px solid var(--gold-mid);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px rgba(245, 197, 66, 0.15);
+  animation: sheetUp 0.18s ease-out;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(24px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-bottom: 1px solid #262013;
+  background: #0e0d0a;
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+
+.modal-balance {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-left: auto;
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #1a1510;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-tabs {
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #1d1912;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.modal-tabs::-webkit-scrollbar { display: none; }
+
+.modal-tab {
+  flex: 1 0 auto;
+  background: #121216;
+  border: 1px solid #2c2516;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.modal-tab.active {
+  background: #1c170b;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 4px;
+}
+.modal-body::-webkit-scrollbar-thumb {
+  background: #3d3118;
+  border-radius: 4px;
+}
+
+/* Cards inside Managers / Upgrades Modals */
+.list-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #101014;
+  border: 1px solid #2a2315;
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.list-card.owned-max {
+  border-color: #1f3327;
+  opacity: 0.78;
+}
+
+.list-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-dim);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+  background: #0a0a0d;
+}
+
+.list-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.list-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  background: #1e180b;
+  border: 1px solid #4d3b14;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.list-desc {
+  font-size: 11px;
+  color: #a8a29e;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.list-cost {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  min-width: 78px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #2e2920;
+  background: #1b1b20;
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: not-allowed;
+  text-align: center;
+}
+
+.action-btn.can-buy {
+  background: linear-gradient(180deg, #1f9d57, #14753f);
+  border-color: #4ade80;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.action-btn.can-buy:active {
+  transform: scale(0.95);
+}
+
+.action-btn.skill-btn {
+  background: linear-gradient(180deg, #c89626, #8f6410);
+  border-color: #fde047;
+  color: #000000;
+  cursor: pointer;
+  font-size: 11px;
+  padding: 5px 8px;
+}
+
+.action-btn.skill-cooldown {
+  background: #1a1814;
+  border-color: #3f3520;
+  color: #a8a29e;
+  font-size: 10.5px;
+  padding: 5px 8px;
+}
+
+/* Prestige (Globe) Modal Content */
+.prestige-box {
+  background: #100f0b;
+  border: 1px solid var(--gold-dim);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+
+.prestige-rank {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.prestige-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.prestige-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #1b170e;
+  border: 1px solid #3f3216;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.prestige-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b8861c, #f5c542, #fff1a8);
+  transition: width 0.25s ease;
+}
+
+.prestige-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.stat-chip {
+  background: #0b0b0e;
+  border: 1px solid #262014;
+  border-radius: 7px;
+  padding: 8px;
+}
+
+.stat-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.stat-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-top: 2px;
+}
+
+.prestige-go-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1.5px solid #332c1d;
+  background: #181612;
+  color: #6b6558;
+  cursor: not-allowed;
+}
+
+.prestige-go-btn.ready {
+  background: linear-gradient(180deg, #f5c542, #c48f18);
+  border-color: #fff1a8;
+  color: #000000;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+}
+
+.synergy-card {
+  background: #0e0f12;
+  border: 1px solid #252116;
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.synergy-card.active {
+  border-color: var(--gold-bright);
+  background: #15120a;
+}
+
+/* Subtle toast for Prestige / Offline income */
+.toast {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: #14110a;
+  border: 1px solid var(--gold-bright);
+  color: var(--gold-glow);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 20px;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
