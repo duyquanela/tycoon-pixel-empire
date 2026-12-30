@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Đế Chế Đa Ngành 32-Bit — Bản 2</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top: ONLY $/s rate on pure black #000000 (no cash total, no frame, no x1/sound/settings) -->
+    <header class="rate-header">
+      <div id="rateValue" class="rate-value">+$0/s</div>
+      <div id="skillBadge" class="skill-badge"></div>
+    </header>
+
+    <!-- Center Hero: Live 60 FPS Rotating Golden Globe + 32-Bit Boss (no Lv.100 text on globe) -->
+    <section class="hero-stage" aria-label="Ông Trùm và Quả Địa Cầu Chuyển Cấp">
+      <canvas id="globeCanvas" class="globe-canvas"></canvas>
+      <img src="assets/boss-32bit.png" alt="Ông Trùm 2D Pixel Art 32-bit" class="boss-figure" draggable="false" />
+      <button id="globeHotspot" class="globe-hotspot" type="button" aria-label="Mở bảng Chuyển Cấp Đế Chế"></button>
+    </section>
+
+    <!-- Bottom Controls: 2x4 Sectors + 1x4 Building Image Tiles (no prices) + 2 Bottom Buttons -->
+    <section class="controls-dock">
+      <nav id="sectorGrid" class="sector-grid" aria-label="8 Lĩnh Vực"></nav>
+      <div id="tilesRow" class="tiles-row" aria-label="Công Trình Lĩnh Vực"></div>
+      <footer class="bottom-nav">
+        <button id="btnManagers" class="nav-btn" type="button">
+          <span>👔</span><span>Quản Lý</span><span class="nav-dot"></span>
+        </button>
+        <button id="btnUpgrades" class="nav-btn" type="button">
+          <span>🔧</span><span>Nâng Cấp</span><span class="nav-dot"></span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Modal Sheet (shared cleanly for Quản Lý, Nâng Cấp, and Quả Địa Cầu Chuyển Cấp) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title">Quản Lý</div>
+        <div id="modalBalance" class="modal-balance"></div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div id="modalTabs" class="modal-tabs" style="display:none;"></div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script defer src="js/core/format.js"></script>
+  <script defer src="js/data/properties.js"></script>
+  <script defer src="js/data/managers.js"></script>
+  <script defer src="js/data/upgrades.js"></script>
+  <script defer src="js/core/state.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/engine/economy.js"></script>
+  <script defer src="js/engine/loop.js"></script>
+  <script defer src="js/render/globeRenderer.js"></script>
+  <script defer src="js/render/pixelIcons.js"></script>
+  <script defer src="js/ui/app.js"></script>
+</body>
+</html>
